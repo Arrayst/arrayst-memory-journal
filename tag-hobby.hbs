@@ -1,0 +1,18 @@
+{{!< default}}
+
+<main class="journal-main hobby-hub">
+  {{#tag}}
+    <header class="journal-intro">
+      <p class="journal-intro__eyebrow">Island 02 · Hobby</p>
+      <h1>정적인 순간의 기록</h1>
+      <p>{{#if description}}{{description}}{{else}}사진과 그림, 양궁과 커피처럼 좋아하는 것들 사이에서 발견한 작은 기쁨을 기록합니다.{{/if}}</p>
+    </header>
+  {{/tag}}
+
+  <section class="journal-grid hobby-grid" aria-label="취미 기록">
+    {{#foreach posts}}
+      {{> "post-card"}}
+    {{/foreach}}
+  </section>
+  {{pagination}}
+</main>

@@ -1,0 +1,18 @@
+{{!< default}}
+
+{{#tag}}
+<main class="journal-main">
+  <header class="journal-intro journal-intro--tag">
+    <p class="journal-intro__eyebrow">Category</p>
+    <h1>{{name}}</h1>
+    {{#if description}}<p>{{description}}</p>{{else}}<p>{{name}}에 모아둔 기록들입니다.</p>{{/if}}
+  </header>
+{{/tag}}
+
+  <section class="journal-grid" aria-label="{{tag.name}} 기록">
+    {{#foreach posts}}
+      {{> "post-card"}}
+    {{/foreach}}
+  </section>
+  {{pagination}}
+</main>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{@site.locale}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta_title}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{asset "css/screen.css"}}">
+  {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="{{@site.url}}" aria-label="{{@site.title}} 홈">
+          {{#if @site.logo}}
+            <img src="{{@site.logo}}" alt="{{@site.title}}">
+          {{else}}
+            {{@site.title}}
+          {{/if}}
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+          <span></span><span></span><span></span>
+          <span class="sr-only">메뉴 열기</span>
+        </button>
+
+        <nav class="site-nav" id="site-navigation" aria-label="주요 메뉴">
+          <a href="{{@site.url}}" {{#is "home"}}aria-current="page"{{/is}}>Home</a>
+          <a href="{{@site.url}}/daily/">Daily</a>
+          <a href="{{@site.url}}/hobby/">Hobby</a>
+          <a href="{{@site.url}}/dev/">Dev</a>
+          <a href="{{@site.url}}/">Islands</a>
+          <a href="{{@site.url}}/contact/">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    {{{body}}}
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>© {{date format="YYYY"}} {{@site.title}}. All rights reserved.</p>
+        <nav aria-label="하단 메뉴">
+          <a href="{{@site.url}}/">Archives</a>
+          <a href="{{@site.url}}/rss/">RSS</a>
+          <a href="{{@site.url}}/contact/">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+  <script src="{{asset "js/main.js"}}" defer></script>
+  {{ghost_foot}}
+</body>
+</html>

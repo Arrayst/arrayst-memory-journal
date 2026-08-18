@@ -1,0 +1,15 @@
+{{!< default}}
+
+<main class="journal-main">
+  <header class="journal-intro journal-intro--tag">
+    <p class="journal-intro__eyebrow">Archive</p>
+    <h1>모든 기록</h1>
+    <p>세 개의 섬에 쌓인 최신 글을 한곳에서 살펴봅니다.</p>
+  </header>
+  <section class="journal-grid" aria-label="전체 기록">
+    {{#foreach posts}}
+      {{> "post-card"}}
+    {{/foreach}}
+  </section>
+  {{pagination}}
+</main>

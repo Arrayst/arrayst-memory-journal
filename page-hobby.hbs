@@ -1,0 +1,19 @@
+{{!< default}}
+
+<main class="journal-main hobby-hub">
+  <header class="journal-intro">
+    <p class="journal-intro__eyebrow">Island 02 · Hobby</p>
+    <h1>정적인 순간의 기록</h1>
+    <p>사진과 그림, 양궁과 카메라, 커피처럼 좋아하는 것들 사이에서 발견한 작은 기쁨을 기록합니다.</p>
+  </header>
+
+  {{#get "posts" filter="tag:hobby" include="tags" limit="5" as |hobbyPosts|}}
+    {{#if hobbyPosts}}
+      <section class="journal-grid hobby-grid" aria-label="취미 기록">
+        {{#foreach hobbyPosts}}{{> "post-card"}}{{/foreach}}
+      </section>
+    {{else}}
+      <section class="island-empty"><h2>아직 Hobby 기록이 없어요.</h2><p>새 글에 <strong>hobby</strong> 태그를 붙이면 이곳에 나타납니다.</p></section>
+    {{/if}}
+  {{/get}}
+</main>

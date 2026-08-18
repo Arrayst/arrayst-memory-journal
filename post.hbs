@@ -1,0 +1,52 @@
+{{!< default}}
+
+{{#post}}
+  {{#has tag="dev"}}
+    <main class="post-layout dev-article-layout">
+      <article class="post-article dev-article">
+        <header class="post-header">
+          <div class="post-kicker">{{primary_tag.name}} · {{date format="YYYY. MM. DD"}} · {{reading_time}}</div>
+          <h1>{{title}}</h1>
+          {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+        </header>
+        {{#if feature_image}}<figure class="post-hero"><img src="{{img_url feature_image size="xl"}}" alt="{{title}}"></figure>{{/if}}
+        <section class="gh-content">{{content}}</section>
+        {{> "post-navigation"}}
+      </article>
+      <aside class="post-toc-wrap">
+        <p>TABLE OF CONTENTS</p>
+        <nav class="post-toc" aria-label="목차"></nav>
+        <a href="{{@site.url}}/dev/">← 개발 노트로</a>
+      </aside>
+    </main>
+  {{else}}
+    {{#has tag="daily"}}
+      <main class="daily-article">
+        {{#if feature_image}}<figure class="daily-article__hero"><img src="{{img_url feature_image size="xl"}}" alt="{{title}}"></figure>{{/if}}
+        <article>
+          <header class="post-header post-header--center">
+            <div class="post-kicker">Daily · {{date format="MMM D, YYYY"}}</div>
+            <h1>{{title}}</h1>
+            {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+          </header>
+          <div class="daily-article__mood"><span>☻ 평온함</span><span>ϟ 중간 에너지</span></div>
+          <section class="gh-content">{{content}}</section>
+          {{> "post-navigation"}}
+        </article>
+      </main>
+    {{else}}
+      <main class="hobby-article">
+        <article>
+          <header class="post-header post-header--center">
+            <div class="post-kicker">{{primary_tag.name}} · {{date format="YYYY. MM. DD"}} · {{reading_time}}</div>
+            <h1>{{title}}</h1>
+            {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+          </header>
+          {{#if feature_image}}<figure class="hobby-article__hero"><img src="{{img_url feature_image size="xl"}}" alt="{{title}}"></figure>{{/if}}
+          <section class="gh-content">{{content}}</section>
+          {{> "post-navigation"}}
+        </article>
+      </main>
+    {{/has}}
+  {{/has}}
+{{/post}}

@@ -1,0 +1,46 @@
+{{!< default}}
+
+<main class="dev-hub">
+  {{#tag}}
+    <header class="dev-hub__intro">
+      <p>Island 03 · Dev</p>
+      <h1>개발 노트</h1>
+      <div>{{#if description}}{{description}}{{else}}시스템 아키텍처, 프론트엔드와 앱 개발, 그리고 매일의 코드 커밋에 대한 상세한 기록.{{/if}}</div>
+    </header>
+  {{/tag}}
+
+  <div class="dev-hub__layout">
+    <section class="dev-feed" aria-label="개발 기록">
+      {{#foreach posts}}
+        <article class="dev-card">
+          <a href="{{url}}">
+            <div class="dev-card__meta">{{#if primary_tag}}{{primary_tag.name}}{{else}}Development{{/if}}</div>
+            <h2>{{title}}</h2>
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY. MM. DD"}}</time>
+            <p>{{excerpt words="34"}}</p>
+            {{#if feature_image}}<img src="{{img_url feature_image size="l"}}" alt="{{title}}">{{/if}}
+            <footer><span>전체 문서 읽기 →</span><small>{{tags separator="  #" prefix="#"}}</small></footer>
+          </a>
+        </article>
+      {{/foreach}}
+      {{pagination}}
+    </section>
+
+    <aside class="dev-sidebar">
+      <section>
+        <h2>디렉토리</h2>
+        <a href="{{@site.url}}/tag/architecture/">▱ /architecture</a>
+        <a href="{{@site.url}}/tag/frontend/">▱ /frontend</a>
+        <a href="{{@site.url}}/tag/android/">▱ /android</a>
+        <a href="{{@site.url}}/tag/experiments/">▱ /experiments</a>
+      </section>
+      <section>
+        <h2>최근 활동</h2>
+        {{#get "posts" filter="tag:dev" limit="3" as |recent|}}
+          {{#foreach recent}}<a href="{{url}}"><strong>⊶ {{title}}</strong><small>{{date timeago="true"}}</small></a>{{/foreach}}
+        {{/get}}
+      </section>
+      <a class="dev-sidebar__islands" href="{{@site.url}}/">← 기억의 섬으로</a>
+    </aside>
+  </div>
+</main>

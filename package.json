@@ -1,0 +1,28 @@
+{
+  "name": "arrayst-memory-journal",
+  "description": "A calm ivory Ghost theme for Daily, Hobby, Dev, and the Memory Islands.",
+  "version": "1.0.2",
+  "license": "MIT",
+  "author": {
+    "name": "arrayst",
+    "email": "studyrabbit2004@gmail.com"
+  },
+  "keywords": ["ghost-theme"],
+  "screenshots": {
+    "desktop": "assets/images/screenshot.png"
+  },
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "config": {
+    "posts_per_page": 5,
+    "image_sizes": {
+      "xs": { "width": 160 },
+      "s": { "width": 400 },
+      "m": { "width": 720 },
+      "l": { "width": 1200 },
+      "xl": { "width": 2000 }
+    },
+    "card_assets": true
+  }
+}

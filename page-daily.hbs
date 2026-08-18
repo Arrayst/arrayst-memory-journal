@@ -1,0 +1,49 @@
+{{!< default}}
+
+<main class="daily-hub">
+  <header class="daily-hub__intro">
+    <p>Island 01 · Daily</p>
+    <h1>일상의 조각들</h1>
+    <div>조용한 성장을 위한 매일의 기록. 하루의 감정과 작은 발견들을 차곡차곡 남깁니다.</div>
+  </header>
+
+  {{#get "posts" filter="tag:daily" include="tags" limit="5" as |dailyPosts|}}
+    <section class="daily-dashboard">
+      <div class="daily-dashboard__lead">
+        {{#foreach dailyPosts limit="1"}}
+          <article class="daily-feature">
+            <a href="{{url}}">
+              <div class="daily-feature__date">{{date format="YYYY년 M월 D일, dddd"}}</div>
+              <h2>{{title}}</h2>
+              <div class="daily-feature__content">
+                {{#if feature_image}}<img src="{{img_url feature_image size="m"}}" alt="{{title}}">{{/if}}
+                <p>{{excerpt words="44"}}</p>
+              </div>
+              <div class="daily-feature__tags">{{tags separator=" " prefix="#"}}</div>
+            </a>
+          </article>
+        {{else}}
+          <section class="island-empty island-empty--daily"><h2>아직 Daily 기록이 없어요.</h2><p>새 글에 <strong>daily</strong> 태그를 붙이면 이곳에 나타납니다.</p></section>
+        {{/foreach}}
+      </div>
+
+      <aside class="daily-status">
+        <h2>오늘의 상태</h2><p>오늘 하루도 내 속도로.</p>
+        <dl><div><dt>기분</dt><dd>☻ 평온함</dd></div><div><dt>에너지</dt><dd>충전 중</dd></div><div><dt>집중도</dt><dd>⌗ 높음</dd></div></dl>
+      </aside>
+
+      <section class="daily-archive">
+        <div class="daily-archive__heading"><h2>지난 기록들</h2><span>recent notes</span></div>
+        <ul>{{#foreach dailyPosts from="2"}}<li><a href="{{url}}"><span>◉</span><strong>{{title}}</strong><small>{{date format="M월 D일"}} · {{primary_tag.name}}</small></a></li>{{/foreach}}</ul>
+      </section>
+
+      {{#foreach dailyPosts from="2" limit="1"}}
+        <a class="daily-visual" href="{{url}}" {{#if feature_image}}style="background-image:linear-gradient(0deg,rgba(3,45,22,.72),rgba(3,45,22,.02)),url('{{img_url feature_image size="l"}}')"{{/if}}>
+          <span>시선의 조각</span><h2>{{title}}</h2><p>{{excerpt words="18"}}</p>
+        </a>
+      {{else}}
+        <a class="daily-visual daily-visual--placeholder" href="{{@site.url}}/"><span>memory island</span><h2>오늘의 장면을 기다리는 중</h2><p>하루의 첫 기록이 이 자리를 채우게 됩니다.</p></a>
+      {{/foreach}}
+    </section>
+  {{/get}}
+</main>

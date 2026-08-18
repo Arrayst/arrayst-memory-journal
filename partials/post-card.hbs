@@ -1,0 +1,22 @@
+<article class="journal-card {{post_class}}">
+  <a class="journal-card__link" href="{{url}}">
+    {{#if feature_image}}
+      <figure class="journal-card__media">
+        <img
+          src="{{img_url feature_image size="m"}}"
+          srcset="{{img_url feature_image size="s"}} 400w, {{img_url feature_image size="m"}} 720w, {{img_url feature_image size="l"}} 1200w"
+          sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 760px"
+          alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+          loading="lazy">
+      </figure>
+    {{/if}}
+    <div class="journal-card__body">
+      <div class="journal-card__meta">
+        {{#if primary_tag}}<span>{{primary_tag.name}}</span>{{/if}}
+        <time datetime="{{date format="YYYY-MM-DD"}}">· {{date format="YYYY. MM. DD"}}</time>
+      </div>
+      <h2>{{title}}</h2>
+      <p>{{excerpt words="24"}}</p>
+    </div>
+  </a>
+</article>
